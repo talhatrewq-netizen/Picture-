@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mehrin ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: #170814;
+  color: white;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #742344 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, #46152f 0%, transparent 45%),
+    linear-gradient(135deg,#10050d,#290d20,#10050d);
+  z-index: -2;
+}
+#hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: float 9s linear infinite;
+  opacity: 0;
+  color: #ff83ae;
+  text-shadow: 0 0 15px #ff367c;
+}
+@keyframes float {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+.page {
+  display: none;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 30px 20px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear .8s ease;
+}
+.page.active {
+  display: flex;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 40px 25px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,160,190,.25);
+  box-shadow: 0 15px 60px #0008, 0 0 35px #ff477e18;
+  backdrop-filter: blur(15px);
+}
+.top-heart {
+  font-size: 65px;
+  animation: beat 1.5s infinite;
+  filter: drop-shadow(0 0 15px #ff5c91);
+}
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 10vw, 75px);
+  font-weight: 400;
+  color: #ffacc7;
+  text-shadow: 0 0 20px #ff477e66;
+  margin: 15px 0;
+}
+.subtitle {
+  color: #eac3d1;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 15px 0 25px;
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: none;
+  outline: none;
+  border-radius: 50px;
+  padding: 14px 32px;
+  font-family: 'Poppins',sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  transition: .3s;
+  cursor: pointer;
+}
+.yes {
+  background: linear-gradient(135deg,#ff78a4,#c51f61);
+  color: white;
+  box-shadow: 0 0 25px #ff477e66;
+}
+.no {
+  background: #ffffff16;
+  color: white;
+  border: 1px solid #ffffff55;
+}
+.btn:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+#noMessage {
+  color: #ffb5cb;
+  margin-top: 25px;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 55px;
+}
+.small {
+  color: #c995a9;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+/* PAGE TWO */
+.love-message {
+  color: #f8dce6;
+  font-size: 14px;
+  line-height: 2.1;
+  margin: 20px 0;
+}
+.love-highlight {
+  color: #ff91b5;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 15px 0;
+}
+.signature {
+  font-family: 'Great Vibes',cursive;
+  color: #ffb4ca;
+  font-size: 40px;
+  margin: 25px 0 10px;
+}
+/* PAGE THREE */
+.photo-frame {
+  width: 100%;
+  max-width: 360px;
+  margin: 25px auto;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#ffd6a0,#e85b91,#ffd6a0);
+  box-shadow: 0 0 35px #ff477e66, 0 15px 50px #0009;
+  transform: rotate(-2deg);
+  transition: .5s;
+}
+.photo-frame:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+.photo-frame img {
+  width: 100%;
+  display: block;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+.final-message {
+  font-family: 'Great Vibes',cursive;
+  font-size: 38px;
+  color: #ffb0c7;
+  margin: 15px 0;
+}
+.footer {
+  color: #bd879e;
+  font-size: 11px;
+  margin-top: 25px;
+  letter-spacing: 2px;
+}
+/* MUSIC BUTTON */
+.music {
+  position: fixed;
+  top: 18px;
+  right: 15px;
+  z-index: 20;
+  background: #8e2452;
+  border: 1px solid #ffb0c7;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+}
+/* MOBILE */
+@media(max-width:480px) {
+  .card { padding: 35px 19px; }
+  .photo-frame img { height: 360px; }
+  .btn { padding: 13px 27px; }
+}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<audio id="song" loop>
+  <source src="music/our-song.mp3" type="audio/mpeg">
+</audio>
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+  ♫ Play Music
+</button>
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="card">
+    <div class="top-heart">💗</div>
+    <div class="small">A LITTLE SURPRISE FOR YOU</div>
+    <h1>Hey Mehrin!</h1>
+    <p class="subtitle">
+      I have something special for you... 🥺❤️
+      <br><br>
+      But before that, I have one little question.
+    </p>
+    <h2 style="font-size:23px;color:#ffe0eb;">
+      Do you want to see a surprise? 🥰
+    </h2>
+    <div class="buttons">
+      <button class="btn yes" onclick="yesClicked()">
+        YES ❤️
+      </button>
+      <button class="btn no" onclick="noClicked()">
+        NO 🙈
+      </button>
+    </div>
+    <div id="noMessage"></div>
+    <div class="footer">
+      MADE ESPECIALLY FOR MEHRIN
+    </div>
+  </div>
+</section>
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="card">
+    <div class="top-heart">❤️</div>
+    <div class="small">A MESSAGE FROM MY HEART</div>
+    <h1>I Love You!</h1>
+    <div class="love-highlight">
+      My Beautiful Mehrin 💕
+    </div>
+    <p class="love-message">
+      You know what?
+      <br>
+      You are one of the most beautiful parts of my life.
+      <br><br>
+      Your smile makes my day better.
+      Your happiness means everything to me.
+      <br><br>
+      I may not be perfect, but my feelings for you
+      are real and special.
+      <br><br>
+      I don't want a perfect love story.
+      I just want our story, with you by my side.
+      <br><br>
+      Thank you for being mine. 🥺
+    </p>
+    <h2 style="color:#ffb5cb;font-size:25px;">
+      I LOVE YOU SO MUCH ❤️
+    </h2>
+    <div class="signature">
+      Forever Yours, Talha
+    </div>
+    <button class="btn yes" onclick="goToPage(3)">
+      Open Surprise 💌
+    </button>
+  </div>
+</section>
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <div class="card">
+    <div class="small">OUR LITTLE WORLD</div>
+    <h1>Just You & Me ❤️</h1>
+    <p class="subtitle">
+      And here is my favourite memory...
+    </p>
+    <div class="photo-frame">
+      <!-- YOUR COUPLE PHOTO GOES HERE -->
+      <img
+        src="images/our-photo.jpg"
+        alt="Talha and Mehrin"
+      >
+    </div>
+    <div class="final-message">
+      You & Me, Forever ❤️
+    </div>
+    <p class="love-message">
+      No matter where life takes us,
+      I hope we always find our way back to each other.
+      <br><br>
+      You are my favourite person,
+      my happiness and my beautiful memory.
+      <br>
+      I LOVE YOU, MEHRIN! 💗
+    </p>
+    <div class="signature">
+      With All My Love, Talha ❤️
+    </div>
+    <div class="footer">
+      OUR STORY IS MY FAVOURITE STORY
+    </div>
+  </div>
+</section>
+<script>
+// PAGE CHANGE
+function goToPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  document.getElementById('page' + number).classList.add('active');
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+// YES BUTTON
+function yesClicked() {
+  const song = document.getElementById('song');
+  song.play().then(() => {
+    document.getElementById('musicBtn').textContent = '♫ Pause Music';
+  }).catch(() => {});
+  goToPage(2);
+}
+// NO BUTTON
+let noCount = 0;
+const funnyMessages = [
+  "Areee! 😭 Seriously NO? Ekbar YES tip diye dekho na! ❤️",
+  "Mehrin madam! Apnar jonno surprise, ar apni NO bolchen? 🥺",
+  "Wrong button! 😂 Please abar try koro! 💗",
+  "Amar mon bhenge gelo! 💔 Ebar YES bolo na! 🥹",
+  "NO button ta tomar jonno na, eta bhul kore esheche! 😂",
+  "Accha baba, ar NO dio na! YES diye surprise dekho! 😭❤️",
+  "Last chance madam! 😌 YES press koro! 💕"
+];
+function noClicked() {
+  const message = document.getElementById('noMessage');
+  message.textContent =
+    funnyMessages[noCount % funnyMessages.length];
+  noCount++;
+  // Funny button shake
+  const noButton = document.querySelector('.no');
+  noButton.animate([
+    { transform: 'rotate(0deg)' },
+    { transform: 'rotate(-12deg)' },
+    { transform: 'rotate(12deg)' },
+    { transform: 'rotate(0deg)' }
+  ], {
+    duration: 400
+  });
+}
+// MUSIC
+function toggleMusic() {
+  const song = document.getElementById('song');
+  const button = document.getElementById('musicBtn');
+  if (song.paused) {
+    song.play().then(() => {
+      button.textContent = '♫ Pause Music';
+    }).catch(() => {
+      alert('Please check your music file!');
+    });
+  } else {
+    song.pause();
+    button.textContent = '♫ Play Music';
+  }
+}
+// FLOATING HEARTS
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = ['❤️','💗','💕','💖','♥'][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (12 + Math.random()*20) + 'px';
+  heart.style.animationDuration = (6 + Math.random()*7) + 's';
+  document.getElementById('hearts').appendChild(heart);
+  setTimeout(() => heart.remove(), 14000);
+}
+setInterval(createHeart, 500);
+</script>
+</body>
+</html>
